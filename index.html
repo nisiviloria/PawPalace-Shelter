@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption - Find Your Perfect Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero-section" id="home">
+        <div class="header">
+            <img src="logo.png" class="logo" alt="Pet Adoption Logo">
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#adopt">Adopt</a></li>
+                    <li><a href="#donate">Donate</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="hero-content">
+            <a href="#faq" class="faq-button">Pet Adoption FAQ</a>
+        </div>
+    </div>
+
+    <!-- Pets Section -->
+    <div class="content-section" id="adopt">
+        <div class="section">
+            <h2 class="section-title">Available Pets</h2>
+            <p class="section-subtitle">Browse our wonderful pets looking for forever homes</p>
+
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All Pets</button>
+                <button class="filter-btn" data-filter="cats">Cats</button>
+                <button class="filter-btn" data-filter="dogs">Dogs</button>
+                <button class="filter-btn" data-filter="birds">Birds</button>
+                <button class="filter-btn" data-filter="reptiles">Reptiles</button>
+                <button class="filter-btn" data-filter="bunny">Bunnies</button>
+                <button class="filter-btn" data-filter="fish">Fish & Tortoise</button>
+            </div>
+
+            <div class="pet-grid" id="petGrid"></div>
+        </div>
+    </div>
+
+    <!-- Donate Section -->
+    <div class="donate-section" id="donate">
+        <div class="donate-content">
+            <h2>Support Our Mission</h2>
+            <p>Your voluntary donation helps us provide food, medical care, and shelter for pets in need.</p>
+            <button class="donate-btn" onclick="openDonateForm()">Make a Donation</button>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="about-section" id="about">
+        <div class="about-content">
+            <h2>About Our Mission</h2>
+            <p>We are dedicated to connecting loving families with pets in need.</p>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">2,500+</div>
+                    <div class="stat-label">Pets Adopted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years of Service</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section" id="faq">
+        <div class="section">
+            <h2 class="section-title">PET ADOPTION FAQ</h2>
+
+            <div class="faq-content">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What is the adoption process?</span><span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Fill out our adoption application, then meet your pet!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is there an adoption fee?</span><span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No mandatory fee, donations are voluntary.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2024 Pawpalace Shelter. All rights reserved.</p>
+    </div>
+
+    <!-- Adoption Form Modal -->
+    <div id="adoptModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('adoptModal')">&times;</span>
+            <h2>Adoption Application</h2>
+            <form id="adoptionForm" onsubmit="submitAdoption(event)">
+                <div class="form-group"><label>Full Name *</label><input type="text" required></div>
+                <div class="form-group"><label>Email *</label><input type="email" required></div>
+                <div class="form-group"><label>Phone *</label><input type="tel" required></div>
+                <div class="form-group"><label>Address *</label><textarea required></textarea></div>
+
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Donate Form Modal -->
+    <div id="donateModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('donateModal')">&times;</span>
+
+            <h2>Make a Donation</h2>
+
+            <form id="donateForm" onsubmit="submitDonation(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Donation Amount (PHP) *</label>
+                    <input type="number" min="1" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Proceed to Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal (QR Scan) -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+
+            <h2 style="text-align:center;">Scan to Complete Your Donation</h2>
+            <p style="text-align:center; color:#555;">Use GCash, Maya, or any QR PH app.</p>
+
+            <div style="text-align:center; margin:20px 0;">
+                <img src="qr-gcash.png" alt="GCash QR Code" style="width:260px; border-radius:12px;">
+            </div>
+
+            <p style="text-align:center;">After scanning, complete the payment in your app.</p>
+
+            <button onclick="closeModal('paymentModal')" 
+                style="margin:auto; display:block; padding:10px 25px; background:#2C3E50; color:white; border:none; border-radius:6px;">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
